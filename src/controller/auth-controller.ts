@@ -37,27 +37,4 @@ export class AuthController {
       next(error);
     }
   }
-
-  static async me(
-    req: Request,
-    res: Response,
-    next: NextFunction
-  ): Promise<void> {
-    try {
-      const userId = req.user?.id;
-      if (!userId) {
-        res.status(401).json({
-          message: 'Unauthorized',
-        });
-        return;
-      }
-      const user = await UserService.getOne(userId);
-      res.status(200).json({
-        message: 'Success',
-        data: user,
-      });
-    } catch (error) {
-      next(error);
-    }
-  }
 }

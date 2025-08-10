@@ -1,5 +1,5 @@
+import { prismaClient } from '../application/database';
 import { ResponseError } from '../error/response-error';
-import { UserRepository } from '../repository/user-repository';
 import { comparePassword } from '../utils/bcrypt-handler';
 import { generateToken } from '../utils/jwt-handler';
 import { LoginInput, loginValidation } from '../validation/auth-validation';
@@ -33,6 +33,4 @@ export class AuthService {
 
     return token;
   }
-
-  
 }

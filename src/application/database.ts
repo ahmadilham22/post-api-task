@@ -15,6 +15,6 @@ export const prismaClient = new PrismaClient({
 prismaClient.$on('query', (e: any) =>
   logger.info(`QUERY: ${e.query} - PARAMS: ${e.params}`)
 );
-prismaClient.$on('info', (e: any) => logger.info(`INFO: ${e.message}`));
-prismaClient.$on('warn', (e: any) => logger.warn(`WARN: ${e.message}`));
-prismaClient.$on('error', (e: any) => logger.error(`ERROR: ${e.message}`));
+// prismaClient.$on('info', (e: any) => logger.info(`INFO: ${e.message}`));
+// prismaClient.$on('warn', (e: any) => logger.warn(`WARN: ${e.message}`));
+// prismaClient.$on('error', (e: any) => logger.error(`ERROR: ${e.message}`));
